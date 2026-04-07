@@ -1,0 +1,190 @@
+:root {
+    --bg-color-start: #f9fafb;
+    --bg-color-end: #f3f4f6;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(0, 0, 0, 0.05);
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --accent: #3b82f6;
+    --accent-secondary: #60a5fa;
+    --accent-glow: rgba(59, 130, 246, 0.2);
+    --purple-glow: rgba(139, 92, 246, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--bg-color-start) 0%, var(--bg-color-end) 100%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+    padding-bottom: 6rem;
+}
+
+h1, h2, h3, h4, .badge, .glass-dock {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Hide the stars background for a clean bright aesthetic */
+.stars, .stars2, .stars3 {
+    display: none;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px; padding: 2.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+    transition: transform 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative; overflow: hidden; will-change: transform;
+}
+
+.glass-card:hover {
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+}
+
+@keyframes float1 { 0% { transform: translateY(0px); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0px); } }
+@keyframes float2 { 0% { transform: translateY(0px); } 50% { transform: translateY(-7px); } 100% { transform: translateY(0px); } }
+@keyframes float3 { 0% { transform: translateY(0px); } 50% { transform: translateY(-4px); } 100% { transform: translateY(0px); } }
+
+.float-container-1 { animation: float1 8s ease-in-out infinite; }
+.float-container-2 { animation: float2 10s ease-in-out infinite; }
+.float-container-3 { animation: float3 9s ease-in-out infinite; }
+.float-container-1:hover, .float-container-2:hover, .float-container-3:hover { animation-play-state: paused; }
+
+.gradient-text {
+    background: linear-gradient(to right, #2563eb, #3b82f6, #2563eb);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-size: 3.8rem; font-weight: 800; margin-bottom: 0.5rem;
+}
+
+header.hero { max-width: 900px; margin: 4rem auto; padding: 0 1.5rem; text-align: center; }
+.subtitle { font-size: 1.4rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 1.5rem; }
+
+/* Aggregator Layout */
+.aggregator-layout {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+.filters-sidebar {
+    flex: 0 0 300px;
+    position: sticky;
+    top: 2rem;
+    padding: 2rem;
+}
+
+.filters-sidebar h3 { font-size: 1.4rem; color: var(--accent); margin-bottom: 1.5rem; }
+
+.filter-group { display: flex; flex-direction: column; margin-bottom: 1.5rem; }
+.filter-group label { margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary); font-size: 0.95rem; }
+.filter-group select {
+    padding: 0.8rem; border-radius: 8px; background: #ffffff;
+    border: 1px solid #d1d5db; color: var(--text-primary);
+    font-family: 'Inter', sans-serif; cursor: pointer; outline: none;
+    transition: border-color 0.2s;
+}
+.filter-group select:focus { border-color: var(--accent); }
+.filter-group select option { background: #ffffff; color: var(--text-primary); }
+
+.filter-checkbox { flex-direction: row; align-items: center; gap: 0.8rem; cursor: pointer; }
+.filter-checkbox input { width: 1.2rem; height: 1.2rem; accent-color: #8b5cf6; cursor: pointer; }
+.diversity-label { margin-bottom: 0 !important; cursor: pointer; font-weight: 600; color: var(--text-primary); }
+
+.purple-glow { color: #8b5cf6; font-size: 1.2rem; }
+
+.jobs-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.project-card h3 { font-size: 1.6rem; color: var(--text-primary); margin-bottom: 0.5rem; }
+.project-card small { display: block; color: var(--text-secondary); font-size: 1rem; margin-top: 5px; font-weight: 500; }
+
+/* Job Metadata styling */
+.job-meta {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+.job-meta span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background: #f3f4f6;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    font-weight: 500;
+}
+
+.project-card p { color: var(--text-secondary); line-height: 1.8; margin-top: 1.2rem; margin-bottom: 1.2rem; }
+
+/* Women Priority Style */
+.women-priority {
+    background: linear-gradient(to bottom right, #ffffff, #faf5ff) !important;
+    border: 1px solid #ddd6fe !important;
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.08) !important;
+}
+
+.women-priority:hover {
+    border-color: #c4b5fd !important;
+    box-shadow: 0 15px 35px rgba(139, 92, 246, 0.15) !important;
+}
+
+.diversity-badge {
+    display: inline-block;
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border: 1px solid #c4b5fd;
+}
+
+.apply-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #ffffff;
+    padding: 0.6rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    margin-top: 1rem;
+    text-decoration: none;
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+}
+
+.apply-btn:hover { 
+    background: #2563eb; 
+    box-shadow: 0 6px 12px rgba(59, 130, 246, 0.3); 
+    transform: translateY(-2px); 
+}
+
+@media (max-width: 768px) {
+    .aggregator-layout { flex-direction: column; }
+    .filters-sidebar { flex: 1; width: 100%; position: static; }
+    .gradient-text { font-size: 2.5rem; }
+}

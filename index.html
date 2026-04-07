@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Antigravity Job Aggregator Platform">
+    <title>Antigravity Job Aggregator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- CSS-only twinkling stars background -->
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+
+    <header id="home" class="hero float-container-1">
+        <h1 class="gradient-text">Job Aggregator</h1>
+        <h2 class="subtitle">Find your next role with advanced filtering.</h2>
+    </header>
+
+    <main class="aggregator-layout">
+        <!-- Filters Sidebar -->
+        <aside class="glass-card filters-sidebar float-container-3">
+            <h3>Filters</h3>
+            
+            <div class="filter-group">
+                <label for="filter-loc">Location</label>
+                <select id="filter-loc">
+                    <option value="all">Any Location</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Kochi">Kochi</option>
+                    <option value="Trivandrum">Trivandrum</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Noida">Noida</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-exp">Experience</label>
+                <select id="filter-exp">
+                    <option value="all">Any Experience</option>
+                    <option value="fresher">Fresher (0-1 yrs)</option>
+                    <option value="mid">Mid-Level (2-5 yrs)</option>
+                    <option value="senior">Senior (5+ yrs)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-ind">Industry</label>
+                <select id="filter-ind">
+                    <option value="all">Any Industry</option>
+                    <option value="it">IT / Tech</option>
+                    <option value="finance">Finance / FinTech</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="ecommerce">E-Commerce</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="education">Education / EdTech</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="design">Design / UX</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-type">Work Arrangement</label>
+                <select id="filter-type">
+                    <option value="all">Any Arrangement</option>
+                    <option value="remote">Remote</option>
+                    <option value="hybrid">Hybrid</option>
+                    <option value="onsite">On-site</option>
+                </select>
+            </div>
+
+            <!-- Diversity Filter -->
+            <div class="filter-group filter-checkbox">
+                <input type="checkbox" id="filter-women">
+                <label for="filter-women" class="diversity-label">
+                    <span class="purple-glow">✦</span> Women-Priority
+                </label>
+            </div>
+        </aside>
+
+        <!-- Jobs Container populated by jobs.js -->
+        <section class="jobs-list" id="jobs-container">
+        </section>
+    </main>
+
+    <footer style="text-align: center; padding: 3rem 1rem 1rem 1rem; color: var(--text-secondary); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 500;">
+        Developed with ♥ by <span style="color: var(--accent); font-weight: 700;">S Krishnanjali</span>
+    </footer>
+
+    <script src="jobs.js"></script>
+</body>
+</html>
